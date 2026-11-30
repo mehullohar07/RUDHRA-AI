@@ -1,0 +1,231 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RUDHRA AI - Chat</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@3.4.1/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div class="chat-layout">
+
+        <!-- Sidebar -->
+        <div class="chat-sidebar">
+
+            <h3>RUDHRA AI</h3>
+
+            <button class="btn btn-primary btn-block" onclick="newChat()">
+                <span class="glyphicon glyphicon-plus"></span>
+                New Chat
+            </button>
+
+            <hr>
+
+            <h4>Chat History</h4>
+
+        </div>
+
+        <!-- Main Chat Area -->
+        <div class="chat-main">
+
+            <!-- Header -->
+            <div class="chat-header">
+
+                <h3>AI Assistant</h3>
+
+                <p style="color: #9ca3af; margin-bottom: 0;">
+                    Your Intelligent AI Assistant
+                </p>
+
+            </div>
+
+            <!-- Messages Area -->
+            <div id="chatMessages" class="chat-messages">
+
+                <!-- Welcome Message -->
+                <div class="message-row text-left">
+                    <div class="message ai-message">
+                        Hello! I am RUDHRA AI. How can I help you today?
+                    </div>
+                </div>
+
+                <!-- Sample User Message -->
+                <div class="message-row text-right">
+                    <div class="message user-message">
+                        Hello RUDHRA AI! Can you help me with coding?
+                    </div>
+                </div>
+
+                <!-- Sample AI Message -->
+                <div class="message-row text-left">
+                    <div class="message ai-message">
+                        Of course! I can help you with programming,
+                        debugging, and learning new technologies.
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Input Area -->
+            <div class="chat-input-area">
+
+                <div class="input-group">
+
+                    <input type="text" id="chatInput"
+                        class="form-control"
+                        placeholder="Ask RUDHRA AI anything...">
+
+                    <span class="input-group-btn">
+
+                        <!-- Microphone -->
+                        <button class="btn btn-default"
+                            type="button"
+                            onclick="startVoiceInput()">
+                            <i class="fa fa-microphone"></i>
+                        </button>
+
+                        <!-- Send -->
+                        <button class="btn btn-primary"
+                            type="button"
+                            onclick="sendMessage()">
+                            <span class="glyphicon glyphicon-send"></span>
+                        </button>
+
+                    </span>
+
+                </div>
+
+                <p class="text-center"
+                    style="color: #9ca3af; margin-top: 10px; margin-bottom: 0;">
+                    AI responses can make mistakes.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        // Send Message
+        function sendMessage() {
+
+            var input = document.getElementById("chatInput");
+            var message = input.value.trim();
+
+            if (message === "") {
+                return;
+            }
+
+            var chat = document.getElementById("chatMessages");
+
+            // User Message
+            var userDiv = document.createElement("div");
+            userDiv.className = "message-row text-right";
+
+            var userMessage = document.createElement("div");
+            userMessage.className = "message user-message";
+            userMessage.textContent = message;
+
+            userDiv.appendChild(userMessage);
+            chat.appendChild(userDiv);
+
+            input.value = "";
+
+            // AI Message
+            var aiDiv = document.createElement("div");
+            aiDiv.className = "message-row text-left";
+
+            var aiMessage = document.createElement("div");
+            aiMessage.className = "message ai-message";
+
+            aiDiv.appendChild(aiMessage);
+            chat.appendChild(aiDiv);
+
+            chat.scrollTop = chat.scrollHeight;
+
+            // Demo AI Response
+            var response = "Thanks for your message! I am RUDHRA AI. How can I help you further?";
+            var index = 0;
+
+            var typing = setInterval(function () {
+
+                aiMessage.textContent += response.charAt(index);
+                index++;
+
+                chat.scrollTop = chat.scrollHeight;
+
+                if (index >= response.length) {
+                    clearInterval(typing);
+                }
+
+            }, 40);
+
+        }
+
+        // New Chat
+        function newChat() {
+
+            document.getElementById("chatMessages").innerHTML = "";
+
+            document.getElementById("chatInput").value = "";
+
+        }
+
+        // Voice Input
+        function startVoiceInput() {
+
+            var SpeechRecognition =
+                window.SpeechRecognition || window.webkitSpeechRecognition;
+
+            if (!SpeechRecognition) {
+                alert("Voice input is not supported in this browser.");
+                return;
+            }
+
+            var recognition = new SpeechRecognition();
+
+            recognition.lang = "en-IN";
+            recognition.continuous = false;
+            recognition.interimResults = false;
+
+            recognition.onresult = function (event) {
+
+                var voiceText = event.results[0][0].transcript;
+
+                document.getElementById("chatInput").value = voiceText;
+
+            };
+
+            recognition.onerror = function () {
+                alert("Voice recognition failed. Please try again.");
+            };
+
+            recognition.start();
+
+        }
+
+        // Enter Key
+        document.getElementById("chatInput").addEventListener("keydown", function (event) {
+
+            if (event.key === "Enter") {
+                event.preventDefault();
+                sendMessage();
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>
