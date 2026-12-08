@@ -1,4 +1,3 @@
-
 var chatForm = document.getElementById("chatForm");
 var messageInput = document.getElementById("messageInput");
 var chatMessages = document.getElementById("chatMessages");
@@ -128,98 +127,56 @@ if (chatForm !== null) {
     }
 
     // Send Message
-    chatForm.addEventListener("submit", function (event) {
+    async function sendMessage() {
+        const input = document.getElementById("chatInput");
+        const message = input.value.trim();
 
-        event.preventDefault();
+        if (!message) return;
 
-        var message = messageInput.value.trim();
+        const chat = document.getElementById("chatMessages");
 
-        if (message === "") {
-            return;
-        }
+        const userRow = document.createElement("div");
+        userRow.className = "message-row text-right";
 
-        // Show User Message
-        var userMessage = document.createElement("div");
-
-        userMessage.className = "user-message";
+        const userMessage = document.createElement("div");
+        userMessage.className = "message user-message";
         userMessage.textContent = message;
+        userRow.appendChild(userMessage);
+        chat.appendChild(userRow);
 
-        chatMessages.appendChild(userMessage);
+        input.value = "";
 
-        currentChat.push({
-            className: "user-message",
-            text: message
-        });
+        const aiRow = document.createElement("div");
+        aiRow.className = "message-row text-left";
 
+        const aiMessage = document.createElement("div");
+        aiMessage.className = "message ai-message";
+        aiMessage.textContent = "Rudhra is thinking...";
+        aiRow.appendChild(aiMessage);
+        chat.appendChild(aiRow);
+        chat.scrollTop = chat.scrollHeight;
 
-        var typingMessage = document.createElement("div");
-        typingMessage.className = "ai-message";
-
-        var responseText = document.createElement("span");
-        typingMessage.appendChild(responseText);
-
-        chatMessages.appendChild(typingMessage);
-
-        messageInput.value = "";
-        chatMessages.scrollTop = chatMessages.scrollHeight;
-
-        setTimeout(function () {
-            var aiReply = "Thanks for your message! My AI backend will be connected soon.";
-
-            // Remove old typing text and buttons
-            typingMessage.innerHTML = "";
-
-            // Show Final AI Response
-            var responseText = document.createElement("span");
-            responseText.textContent = aiReply;
-            typingMessage.appendChild(responseText);
-
-            // Create Action Buttons
-            var actionButtons = document.createElement("div");
-            actionButtons.className = "ai-actions";
-
-            actionButtons.innerHTML =
-                '<button class="copy-button">Copy</button>' +
-                '<button class="share-button">Share</button>' +
-                '<button class="feedback-button">👍</button>' +
-                '<button class="feedback-button">👎</button>' +
-                '<button class="regenerate-button">Regenerate</button>';
-
-            typingMessage.appendChild(actionButtons);
-
-            currentChat.push({
-                className: "ai-message",
-                text: aiReply
+        try {
+            const response = await fetch("http://127.0.0.1:8000/api/chat", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ message })
             });
 
-            activeChat.messages = currentChat;
-            saveChats();
+            const data = await response.json();
 
-            chatMessages.scrollTop = chatMessages.scrollHeight;
-        }, 1000);
+            if (!response.ok) {
+                throw new Error(data.detail || "The request failed.");
+            }
 
-
-        // Create Chat Title
-        if (currentChat.length === 2) {
-
-            chats.unshift({
-                title: message.substring(0, 25),
-                messages: currentChat
-            });
-
-        } else {
-
-            chats[0].messages = currentChat;
-
+            aiMessage.textContent = data.reply;
+        } catch (error) {
+            aiMessage.textContent =
+                "Rudhra se connection nahi ho paya. Backend server check karo.";
         }
 
-        saveChats();
-
-        messageInput.value = "";
-
-        chatMessages.scrollTop = chatMessages.scrollHeight;
-
-    });
+        chat.scrollTop = chat.scrollHeight;
+    }
 
     // New Chat
     newChatButton.addEventListener("click", function () {
