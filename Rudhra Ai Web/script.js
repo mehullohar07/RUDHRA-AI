@@ -127,34 +127,27 @@ if (chatForm !== null) {
     }
 
     // Send Message
-    async function sendMessage() {
-        const input = document.getElementById("chatInput");
-        const message = input.value.trim();
+    chatForm.addEventListener("submit", async function (event) {
+        event.preventDefault();
 
+        const message = messageInput.value.trim();
         if (!message) return;
 
-        const chat = document.getElementById("chatMessages");
-
-        const userRow = document.createElement("div");
-        userRow.className = "message-row text-right";
-
         const userMessage = document.createElement("div");
-        userMessage.className = "message user-message";
+        userMessage.className = "user-message";
         userMessage.textContent = message;
-        userRow.appendChild(userMessage);
-        chat.appendChild(userRow);
+        chatMessages.appendChild(userMessage);
+        currentChat.push({ className: "user-message", text: message });
 
-        input.value = "";
-
-        const aiRow = document.createElement("div");
-        aiRow.className = "message-row text-left";
+        messageInput.value = "";
 
         const aiMessage = document.createElement("div");
-        aiMessage.className = "message ai-message";
+        aiMessage.className = "ai-message";
         aiMessage.textContent = "Rudhra is thinking...";
-        aiRow.appendChild(aiMessage);
-        chat.appendChild(aiRow);
-        chat.scrollTop = chat.scrollHeight;
+        chatMessages.appendChild(aiMessage);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+
+        let reply;
 
         try {
             const response = await fetch("http://127.0.0.1:8000/api/chat", {
@@ -169,14 +162,26 @@ if (chatForm !== null) {
                 throw new Error(data.detail || "The request failed.");
             }
 
-            aiMessage.textContent = data.reply;
+            reply = data.reply || "Rudhra did not return a reply.";
         } catch (error) {
-            aiMessage.textContent =
-                "Rudhra se connection nahi ho paya. Backend server check karo.";
+            reply = "Rudhra se connection nahi ho paya. Backend server check karo.";
         }
 
-        chat.scrollTop = chat.scrollHeight;
-    }
+        aiMessage.textContent = reply;
+        currentChat.push({ className: "ai-message", text: reply });
+
+        const savedChat = chats.find((chat) => chat.messages === currentChat);
+
+        if (!savedChat) {
+            chats.unshift({
+                title: message.substring(0, 25),
+                messages: currentChat
+            });
+        }
+
+        saveChats();
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+    });
 
     // New Chat
     newChatButton.addEventListener("click", function () {
