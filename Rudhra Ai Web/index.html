@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -6,225 +5,172 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <title>Rudra AI</title>
+
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@3.4.1/dist/css/bootstrap.min.css">
-
-    <script src="js/jquery.min.js"></script>
-    <script src="js/bootstrap.min.js"></script>
-
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="style.css">
 </head>
 
-<body style="background-color: #000000; color: white;">
+<body>
 
-    <nav class="navbar" style="background-color: #000000; color: #FFFFFF;">
+    <!-- Navbar -->
+    <nav class="navbar">
         <div class="container">
 
-            <!-- Navbar Header -->
             <div class="navbar-header">
-
-                <!-- Mobile Toggle Button -->
-                <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#myNavbar">
-
-                    <span class="icon-bar"></span>
-                    <span class="icon-bar"></span>
-                    <span class="icon-bar"></span>
-
-                </button>
-
-                <!-- Brand Logo -->
-                <a class="navbar-brand" href="#">RUDHRA AI</a>
-
+                <a class="navbar-brand" href="index.html">
+                    <span class="brand-icon">✦</span>
+                    Rudra AI
+                </a>
             </div>
 
-            <!-- Navbar Links -->
-            <div class="collapse navbar-collapse" id="myNavbar">
+            <ul class="nav navbar-nav navbar-right">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#about">About</a></li>
+            </ul>
 
-                <ul class="nav navbar-nav navbar-right">
-                    <li class="active"><a href="#home">Home</a></li>
-                    <li><a href="#features">Features</a></li>
-                    <li><a href="#about">About</a></li>
-                    <li><a href="#contact">Contact</a></li>
-                </ul>
-
-            </div>
         </div>
     </nav>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
 
-    <br><br>
-    <br><br>
-    <br><br>
-    <br><br>
+    <!-- Main Section -->
+    <section class="hero text-center" id="home">
 
-    <!-- Jumbotron -->
-    <div class="jumbotron text-center" id="home" style="background-color: #000000; color: #FFFFFF;">
+        <div class="hero-content">
 
-        <h1>Meet RUDHRA AI</h1>
+            <p class="hero-label">YOUR PERSONAL AI</p>
 
-        <p>Your Intelligent AI Assistant</p>
+            <h1>Meet <span>Rudra AI</span></h1>
 
-        <p>
-            Ask questions, explore ideas, write code,
-            and get things done with AI.
-        </p>
+            <p class="hero-description">
+                Your intelligent assistant for everyday tasks.
+                Think smarter, work faster.
+            </p>
 
-    </div>
 
-    <!-- Floating Start Chat Button -->
-    <a href="chat.html" class="btn btn-primary btn-lg" style="position: fixed; bottom: 25px; right: 25px;
-          z-index: 9999; padding: 15px 25px;
-          border-radius: 50px;">
 
-        <span class="glyphicon glyphicon-comment"></span>
-        Start Chat
+            <a href="chat.html" class="start-chat-btn">
+                Start Chat <span>↗</span>
+            </a>
 
-    </a>
 
-    <br><br>
-    <br><br>
-    <br><br>
-    <br><br>
-    <br><br>
-    <br><br>
+        </div>
+
+    </section>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+
 
     <!-- Features Section -->
-    <div class="container" id="features" style="background-color: #000000; color: #FFFFFF;">
-
-        <div class="text-center">
-            <h2>Powerful Features</h2>
-            <p>Discover what RUDHRA AI can do for you.</p>
-            <hr>
-        </div>
-
-        <div class="row">
-
-            <!-- Feature 1 -->
-            <div class="col-md-4">
-                <div class="panel panel-warning">
-                    <div class="panel-body text-center" style="background-color: #B3B3B3; color: black;">
-                        <span class="glyphicon glyphicon-comment" style="color: #000000;"></span>
-                        <h3>AI Conversations</h3>
-                        <p>Ask questions and get intelligent AI responses.</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Feature 2 -->
-            <div class="col-md-4">
-                <div class="panel panel-default">
-                    <div class="panel-body text-center" style="background-color: #B3B3B3; color: black;">
-                        <span class="glyphicon glyphicon-volume-up" style="color: #000000;"></span>
-                        <h3>Voice Interaction</h3>
-                        <p>Interact with RUDHRA AI using voice.</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Feature 3 -->
-            <div class="col-md-4">
-                <div class="panel panel-info">
-                    <div class="panel-body text-center" style="background-color: #B3B3B3; color: black;">
-                        <span class="glyphicon glyphicon-console" style="color: #000000;"></span>
-                        <h3>Coding Assistant</h3>
-                        <p>Get help with programming and coding questions.</p>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-
-        <div class="row">
-
-            <!-- Feature 4 -->
-            <div class="col-md-4">
-                <div class="panel panel-success">
-                    <div class="panel-body text-center" style="background-color: #B3B3B3; color: black;">
-                        <span class="glyphicon glyphicon-pencil" style="color: #000000;"></span>
-                        <h3>Smart Writing</h3>
-                        <p>Generate ideas and improve your writing.</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Feature 5 -->
-            <div class="col-md-4">
-                <div class="panel panel-default">
-                    <div class="panel-body text-center" style="background-color: #B3B3B3; color: black;">
-                        <span class="glyphicon glyphicon-tasks" style="color: #000000;"></span>
-                        <h3>Task Assistance</h3>
-                        <p>Get help managing everyday tasks.</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Feature 6 -->
-            <div class="col-md-4">
-                <div class="panel panel-danger">
-                    <div class="panel-body text-center" style="background-color: #B3B3B3; color: black;">
-                        <span class="glyphicon glyphicon-cog" style="color: #000000;"></span>
-                        <h3>Intelligent Tools</h3>
-                        <p>Explore useful AI-powered capabilities.</p>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-
-    </div>
-
-    <div class="container text-center" style="padding: 40px 0;">
-
-        <h2>How It Works</h2>
-        <p>Get started with RUDHRA AI in three simple steps.</p>
-        <hr>
-
+    <section class="features-section" id="features">
         <div class="container">
+
+            <div class="section-heading text-center">
+                <p class="section-label">WHAT IT CAN DO</p>
+                <h2>Powerful <span>Features</span></h2>
+                <p>Everything you need, in one intelligent assistant.</p>
+            </div>
+
             <div class="row">
 
-                <!-- Step 1 -->
-                <div class="col-md-4">
-                    <div class="panel panel-default">
-                        <div class="panel-body text-center"
-                            style="background-color: #B3B3B3; color: black; padding: 30px;  min-height: 220px;">
-
-                            <h1 style="color: #000000;">01</h1>
-                            <h3>Start a Conversation</h3>
-                            <p>Click Start Chat to open your AI workspace.   </p>
-
-                        </div>
+                <div class="col-sm-4">
+                    <div class="feature-card">
+                        <span class="feature-number">01</span>
+                        <h3>Smart Conversations</h3>
+                        <p>Ask questions and get helpful responses through natural conversations.</p>
                     </div>
                 </div>
 
-                <!-- Step 2 -->
-                <div class="col-md-4">
-                    <div class="panel panel-default">
-                        <div class="panel-body text-center"
-                            style="background-color: #B3B3B3; color: black; padding: 30px;  min-height: 220px;">
-
-                            <h1 style="color: #000000;">02</h1>
-                            <h3>Ask Anything</h3>
-                            <p>Type your questions or share your tasks.     </p>
-
-                        </div>
+                <div class="col-sm-4">
+                    <div class="feature-card">
+                        <span class="feature-number">02</span>
+                        <h3>Everyday Assistance</h3>
+                        <p>Get support with your daily tasks, ideas and learning.</p>
                     </div>
                 </div>
 
-                <!-- Step 3 -->
-                <div class="col-md-4">
-                    <div class="panel panel-default">
-                        <div class="panel-body text-center"
-                            style="background-color: #B3B3B3; color: black; padding: 30px;  min-height: 220px;">
-
-                            <h1 style="color: #000000;">03</h1>
-                            <h3>Get Intelligent Results</h3>
-                            <p>Receive helpful response and complete tasks.</p>
-
-                        </div>
+                <div class="col-sm-4">
+                    <div class="feature-card">
+                        <span class="feature-number">03</span>
+                        <h3>Simple Experience</h3>
+                        <p>A clean and easy interface designed to keep things simple.</p>
                     </div>
                 </div>
 
             </div>
         </div>
-    </div>
+    </section>
+
+
+
+    <!-- About Section -->
+    <section class="about-section" id="about">
+        <div class="container text-center">
+
+            <p class="section-label">THE STORY BEHIND RUDRA</p>
+
+            <h2>
+                A Vision Taking Shape.<br>
+                <span>Powered by Curiosity.</span>
+            </h2>
+
+
+            <p class="about-description">
+                Rudra AI is a college student project created with
+                curiosity, creativity and a passion for technology.
+
+                <br><br>
+
+                Currently in its early development stage, this project
+                represents our effort to explore artificial intelligence
+                and turn our ideas into something meaningful.
+
+                We are continuously learning, improving and building
+                towards a smarter digital experience.
+
+                <br><br>
+
+                This is just the beginning of our journey.
+            </p>
+
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container">
+
+            <div class="footer-content">
+                <a href="index.html" class="footer-brand">
+                    Rudra AI <span>✦</span>
+                </a>
+
+                <p>
+                    A student-led AI project, currently in development.
+                </p>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© 2026 Rudra AI. Made with curiosity.</p>
+                <a href="#home">Back to top ↑</a>
+            </div>
+
+        </div>
+    </footer>
+
+
+
+
+    <script src="script.js"></script>
 
 </body>
 
