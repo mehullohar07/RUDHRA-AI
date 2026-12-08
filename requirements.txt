@@ -3,3 +3,5 @@ SpeechRecognition
 PyAudio
 groq
 python-dotenv
+fastapi
+uvicorn
