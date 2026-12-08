@@ -747,3 +747,49 @@ body {
     }
 
 }
+.ai-response-text {
+    line-height: 1.7;
+    overflow-wrap: break-word;
+}
+
+.ai-response-text p {
+    margin-bottom: 12px;
+}
+
+.ai-response-text h1,
+.ai-response-text h2,
+.ai-response-text h3 {
+    margin: 18px 0 10px;
+    font-weight: bold;
+}
+
+.ai-response-text ul,
+.ai-response-text ol {
+    padding-left: 25px;
+    margin-bottom: 12px;
+}
+
+.ai-response-text table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 15px 0;
+}
+
+.ai-response-text th,
+.ai-response-text td {
+    border: 1px solid #444;
+    padding: 8px;
+}
+
+.ai-response-text pre {
+    background: #111;
+    padding: 12px;
+    border-radius: 8px;
+    overflow-x: auto;
+}
+
+.ai-response-text code {
+    background: #333;
+    padding: 3px 5px;
+    border-radius: 4px;
+}

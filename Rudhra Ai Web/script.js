@@ -1,3 +1,4 @@
+
 var chatForm = document.getElementById("chatForm");
 var messageInput = document.getElementById("messageInput");
 var chatMessages = document.getElementById("chatMessages");
@@ -80,7 +81,17 @@ if (chatForm !== null) {
                 currentChat.forEach(function (message) {
                     var messageBox = document.createElement("div");
                     messageBox.className = message.className;
-                    messageBox.textContent = message.text;
+                    if (message.className === "ai-message") {
+
+                        messageBox.innerHTML = DOMPurify.sanitize(
+                            marked.parse(message.text)
+                        );
+
+                    } else {
+
+                        messageBox.textContent = message.text;
+
+                    }
 
                     chatMessages.appendChild(messageBox);
                 });
@@ -127,60 +138,104 @@ if (chatForm !== null) {
     }
 
     // Send Message
-    chatForm.addEventListener("submit", async function (event) {
+    chatForm.addEventListener("submit", function (event) {
+
         event.preventDefault();
 
-        const message = messageInput.value.trim();
-        if (!message) return;
+        var message = messageInput.value.trim();
 
-        const userMessage = document.createElement("div");
-        userMessage.className = "user-message";
-        userMessage.textContent = message;
-        chatMessages.appendChild(userMessage);
-        currentChat.push({ className: "user-message", text: message });
-
-        messageInput.value = "";
-
-        const aiMessage = document.createElement("div");
-        aiMessage.className = "ai-message";
-        aiMessage.textContent = "Rudhra is thinking...";
-        chatMessages.appendChild(aiMessage);
-        chatMessages.scrollTop = chatMessages.scrollHeight;
-
-        let reply;
-
-        try {
-            const response = await fetch("http://127.0.0.1:8000/api/chat", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ message })
-            });
-
-            const data = await response.json();
-
-            if (!response.ok) {
-                throw new Error(data.detail || "The request failed.");
-            }
-
-            reply = data.reply || "Rudhra did not return a reply.";
-        } catch (error) {
-            reply = "Rudhra se connection nahi ho paya. Backend server check karo.";
+        if (message === "") {
+            return;
         }
 
-        aiMessage.textContent = reply;
-        currentChat.push({ className: "ai-message", text: reply });
+        // Show User Message
+        var userMessage = document.createElement("div");
 
-        const savedChat = chats.find((chat) => chat.messages === currentChat);
+        userMessage.className = "user-message";
+        userMessage.textContent = message;
 
-        if (!savedChat) {
+        chatMessages.appendChild(userMessage);
+
+        currentChat.push({
+            className: "user-message",
+            text: message
+        });
+
+
+        var typingMessage = document.createElement("div");
+        typingMessage.className = "ai-message";
+
+        var responseText = document.createElement("span");
+        typingMessage.appendChild(responseText);
+
+        chatMessages.appendChild(typingMessage);
+
+        messageInput.value = "";
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+
+        setTimeout(function () {
+            var aiReply = "Thanks for your message! My AI backend will be connected soon.";
+
+            // Remove old typing text and buttons
+            typingMessage.innerHTML = "";
+
+            // Show Final AI Response
+
+            var responseText = document.createElement("div");
+
+            responseText.className = "ai-response-text";
+
+            responseText.innerHTML = DOMPurify.sanitize(
+                marked.parse(aiReply)
+            );
+
+            typingMessage.appendChild(responseText);
+
+            // Create Action Buttons
+            var actionButtons = document.createElement("div");
+            actionButtons.className = "ai-actions";
+
+            actionButtons.innerHTML =
+                '<button class="copy-button">Copy</button>' +
+                '<button class="share-button">Share</button>' +
+                '<button class="feedback-button">👍</button>' +
+                '<button class="feedback-button">👎</button>' +
+                '<button class="regenerate-button">Regenerate</button>';
+
+            typingMessage.appendChild(actionButtons);
+
+            currentChat.push({
+                className: "ai-message",
+                text: aiReply
+            });
+
+            activeChat.messages = currentChat;
+            saveChats();
+
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }, 1000);
+
+
+        // Create Chat Title
+        if (currentChat.length === 2) {
+
             chats.unshift({
                 title: message.substring(0, 25),
                 messages: currentChat
             });
+
+        } else {
+
+            chats[0].messages = currentChat;
+
         }
 
         saveChats();
+
+        messageInput.value = "";
+
         chatMessages.scrollTop = chatMessages.scrollHeight;
+
     });
 
     // New Chat
