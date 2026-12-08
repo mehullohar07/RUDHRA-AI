@@ -5,12 +5,32 @@ var chatMessages = document.getElementById("chatMessages");
 var newChatButton = document.getElementById("newChat");
 var recentChats = document.getElementById("recentChats");
 
+// Replace this placeholder with your Render service URL.
+var RUDHRA_CHAT_API = "https://rudhra-ai.onrender.com/";
+
 if (chatForm !== null) {
 
     // Get Saved Chats
     var chats = JSON.parse(localStorage.getItem("chats")) || [];
 
     var currentChat = [];
+    var activeChat = null;
+
+    async function getRudhraReply(message) {
+        var response = await fetch(RUDHRA_CHAT_API, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ message: message })
+        });
+
+        var data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.detail || "The request failed.");
+        }
+
+        return data.reply || "Rudhra did not return a reply.";
+    }
 
 
     function showRecentChats() {
@@ -76,6 +96,7 @@ if (chatForm !== null) {
                 }
 
                 currentChat = chat.messages;
+                activeChat = chat;
                 chatMessages.innerHTML = "";
 
                 currentChat.forEach(function (message) {
@@ -106,6 +127,7 @@ if (chatForm !== null) {
                 if (confirmDelete) {
                     if (currentChat === chat.messages) {
                         currentChat = [];
+                        activeChat = null;
                         chatMessages.innerHTML = "";
 
                         var welcomeMessage = document.createElement("div");
@@ -161,6 +183,14 @@ if (chatForm !== null) {
             text: message
         });
 
+        if (activeChat === null) {
+            activeChat = {
+                title: message.substring(0, 25),
+                messages: currentChat
+            };
+            chats.unshift(activeChat);
+        }
+
 
         var typingMessage = document.createElement("div");
         typingMessage.className = "ai-message";
@@ -173,9 +203,7 @@ if (chatForm !== null) {
         messageInput.value = "";
         chatMessages.scrollTop = chatMessages.scrollHeight;
 
-        setTimeout(function () {
-            var aiReply = "Thanks for your message! My AI backend will be connected soon.";
-
+        getRudhraReply(message).then(function (aiReply) {
             // Remove old typing text and buttons
             typingMessage.innerHTML = "";
 
@@ -213,22 +241,9 @@ if (chatForm !== null) {
             saveChats();
 
             chatMessages.scrollTop = chatMessages.scrollHeight;
-        }, 1000);
-
-
-        // Create Chat Title
-        if (currentChat.length === 2) {
-
-            chats.unshift({
-                title: message.substring(0, 25),
-                messages: currentChat
-            });
-
-        } else {
-
-            chats[0].messages = currentChat;
-
-        }
+        }).catch(function () {
+            typingMessage.textContent = "Rudhra se connection nahi ho paaya. Backend URL ya CORS setting check karo.";
+        });
 
         saveChats();
 
@@ -242,6 +257,7 @@ if (chatForm !== null) {
     newChatButton.addEventListener("click", function () {
 
         currentChat = [];
+        activeChat = null;
 
         chatMessages.innerHTML = "";
 
@@ -289,7 +305,7 @@ chatMessages.addEventListener("click", function (event) {
         return;
     }
 
-    var responseText = messageBox.querySelector("span");
+    var responseText = messageBox.querySelector(".ai-response-text");
 
     if (responseText === null) {
         return;
@@ -333,27 +349,36 @@ chatMessages.addEventListener("click", function (event) {
         button.textContent = "Generating...";
         button.disabled = true;
 
-        responseText.textContent = "Generating a new response...";
+        var lastUserMessage = currentChat.slice().reverse().find(function (message) {
+            return message.className === "user-message";
+        });
 
-        setTimeout(function () {
-            var newReply = "Here is a new demo response! Your AI backend will provide real answers after integration.";
-
-            responseText.textContent = newReply;
-
-            // Update saved chat
-            if (activeChat !== null) {
-                var lastMessage = currentChat[currentChat.length - 1];
-
-                if (lastMessage && lastMessage.className === "ai-message") {
-                    lastMessage.text = newReply;
-                    activeChat.messages = currentChat;
-                    saveChats();
-                }
-            }
-
+        if (!lastUserMessage) {
             button.textContent = "Regenerate";
             button.disabled = false;
-        }, 1000);
+            return;
+        }
+
+        getRudhraReply(lastUserMessage.text).then(function (newReply) {
+            responseText.innerHTML = DOMPurify.sanitize(marked.parse(newReply));
+
+            var lastAiMessage = currentChat.slice().reverse().find(function (message) {
+                return message.className === "ai-message";
+            });
+
+            if (lastAiMessage) {
+                lastAiMessage.text = newReply;
+                if (activeChat !== null) {
+                    activeChat.messages = currentChat;
+                }
+                saveChats();
+            }
+        }).catch(function () {
+            responseText.textContent = "Rudhra se connection nahi ho paaya. Backend URL ya CORS setting check karo.";
+        }).finally(function () {
+            button.textContent = "Regenerate";
+            button.disabled = false;
+        });
     }
 });
 // Mobile Menu
