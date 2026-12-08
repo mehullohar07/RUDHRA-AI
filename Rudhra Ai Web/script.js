@@ -6,7 +6,7 @@ var newChatButton = document.getElementById("newChat");
 var recentChats = document.getElementById("recentChats");
 
 // Replace this placeholder with your Render service URL.
-var RUDHRA_CHAT_API = "https://rudhra-ai.onrender.com/";
+var RUDHRA_CHAT_API = "https://rudhra-ai.onrender.com/api/chat";
 
 if (chatForm !== null) {
 
