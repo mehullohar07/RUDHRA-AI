@@ -1,123 +1,329 @@
-# RUDHRA AI
 
-A Python-based personal desktop assistant and the next evolution of Ashwatthama AI. This milestone introduces a shared command-processing interface for the CLI and Tkinter GUI while preserving the existing Groq integration and supported commands.
+# RUDHRA AI 🤖
 
-**Current version:** `v0.6.0` (shared backend response milestone)
+**An AI-powered Desktop and Web Assistant**
 
-## Existing features
+RUDHRA AI is an AI assistant project designed to explore artificial intelligence, natural language understanding, voice interaction, and desktop automation.
 
-- AI-powered conversational responses using the Groq API
-- Command-line text and voice interaction
-- Shared `process_command()` backend used by CLI and GUI
-- Structured command results, separated from terminal printing and text-to-speech
-- Tkinter desktop chat interface
-- Speech recognition and text-to-speech for supported commands
-- Launch supported Windows applications and open supported websites
-- Date, time, help, creator, and version commands
-- Modular Python project structure
+The project aims to develop a modular assistant that can understand user requests, generate intelligent responses, plan tasks, and interact with supported tools through controlled execution.
 
-> The multi-agent planner, specialist agents, and execution verification are planned work, not implemented features yet.
+RUDHRA AI is currently under active development.
 
-## Tech stack
+---
 
-- Python 3
-- Groq API (`openai/gpt-oss-20b`)
-- Tkinter GUI (included with most standard Python installations)
-- `python-dotenv`, `SpeechRecognition`, `PyAudio`, and `pyttsx3`
+## 🎯 Project Vision
 
-## Project structure
+The vision of RUDHRA AI is to build a smart, modular, and extensible AI assistant that combines:
+
+- Artificial Intelligence and LLM integration
+- Natural Language Processing
+- Voice interaction
+- Desktop and web interfaces
+- Controlled PC automation
+- Multi-agent architecture
+- Intelligent task planning
+
+The long-term goal is to create an assistant that does more than answer questions: it should understand tasks, plan actions, execute approved operations, and verify results.
+
+---
+
+## ✨ Current Features
+
+- Python-based backend
+- Groq API integration
+- Local LLM integration using Ollama
+- Qwen3 1.7B local model support
+- FastAPI backend
+- CLI interface
+- Tkinter desktop GUI
+- Voice recognition
+- Text-to-speech support
+- Shared AI response function
+- Environment-based configuration
+
+---
+
+## 🧠 AI and LLM Architecture
+
+RUDHRA AI uses a provider-independent approach to support different language models.
+
+### Supported Providers
+
+| Provider | Model | Status |
+|---|---|---|
+| Ollama | Qwen3 1.7B | Integrated and API-tested |
+| Groq | GPT-OSS-20B | Existing integration preserved |
+
+### Local AI
+
+The local AI provider uses Ollama to communicate with locally installed language models through its HTTP API.
+
+Current local model:
+
+`qwen3:1.7b`
+
+### Cloud AI
+
+Groq provides cloud-based LLM access through its API.
+
+Current configured model:
+
+`openai/gpt-oss-20b`
+
+### Provider Configuration
+
+The active provider is configured using environment variables.
+
+The existing `get_ai_response(prompt)` interface is retained so that existing application components can continue using the same AI response function.
+
+---
+
+## 🛠️ Tech Stack
+
+### Programming Languages
+- Python
+- HTML
+- CSS
+- JavaScript
+
+### AI and Backend
+- Groq API
+- Ollama
+- Qwen3
+- FastAPI
+- Python
+
+### Desktop Application
+- Tkinter
+- Speech Recognition
+- Text-to-Speech
+
+### Development Tools
+- Git
+- GitHub
+- Visual Studio Code
+
+---
+
+## 📁 Project Structure
 
 ```text
 RUDHRA-AI/
+│
 ├── core/
-│   ├── assistant.py
-│   └── command_handler.py
-├── gui/
-│   ├── __init__.py
-│   └── app.py
+│   └── assistant.py
+│
 ├── modules/
-│   ├── apps.py
-│   ├── llm.py
-│   ├── system.py
-│   ├── utility.py
-│   └── voice.py
+│   └── llm.py
+│
+├── gui/
+│
+├── tests/
+│
+├── Rudhra-Ai-Web/
+│
+├── api.py
 ├── main.py
 ├── requirements.txt
-├── .env.example
+├── .env
 ├── .gitignore
 └── README.md
 ```
 
-## Setup
+*Note: This is the currently documented high-level structure. Additional files and modules may exist as development progresses.*
 
-Use Python 3.10 or newer. Some desktop and microphone commands are designed for Windows.
+---
 
-1. Open the project folder in VS Code and open its terminal.
-2. Create and activate a virtual environment if desired.
-3. Install dependencies:
+## ⚙️ Installation and Setup
 
-   ```bash
-   python -m pip install -r requirements.txt
-   ```
-
-4. Copy `.env.example` to `.env` and set `GROQ_API_KEY` in your local `.env` file. Never paste your key into chat or commit `.env` to GitHub.
-
-## Run the assistant
-
-### Desktop GUI
+### 1. Clone the Repository
 
 ```bash
-python -m gui.app
+git clone https://github.com/mehullohar07/RUDHRA-AI.git
 ```
 
-### Command-line interface
+### 2. Open the Project Folder
 
 ```bash
-python main.py
+cd RUDHRA-AI
 ```
 
-The CLI asks you to select text or voice mode. Voice mode requires a working microphone and the relevant audio dependencies. AI responses require internet access and a valid Groq API key.
-
-## Quick checks
-
-Compile the Python files without launching the GUI or microphone:
+### 3. Create a Virtual Environment
 
 ```bash
-python -m compileall -q core gui modules main.py tests
-python -m unittest discover -s tests -v
+python -m venv venv
 ```
 
-Then run the GUI and CLI separately and test basic commands such as `help`, `version`, `current time`, and a simple AI question. Application launching depends on the local computer and installed applications.
+Activate it on Windows:
 
-## Version history
+```powershell
+venv\Scripts\activate
+```
 
-- v0.6.0: Added a reusable shared command-processing interface, structured responses, GUI command integration, and command-handler tests.
+### 4. Install Dependencies
 
-### v0.5 - RUDHRA AI foundation
+```bash
+pip install -r requirements.txt
+```
 
-- Updated the assistant identity and version in the CLI, GUI, LLM system prompt, and version command.
-- Documented both GUI and CLI startup paths.
-- Preserved existing features while preparing for a future modular agent architecture.
+### 5. Install Ollama
 
-### Earlier Ashwatthama AI milestones
+Download and install Ollama:
 
-- v0.4: Groq API responses and text/voice CLI interaction.
-- v0.3.1: Speech recognition and runtime dependency updates.
-- v0.3: Text-to-speech and consolidated command handling.
-- v0.2: Modular `core/` and `modules/` structure.
-- v0.1: Initial command-line assistant.
+https://ollama.com/
 
-## Roadmap
+### 6. Download the Local Model
 
-1. RUDHRA main agent and structured task routing.
-2. VAJRA: controlled PC automation.
-3. GARUDA: web research; MANI: file operations with confirmation for destructive actions.
-4. MEDHA: knowledge tasks; NETRA: verification of important outcomes.
-5. NAAD: voice integration with the assistant workflow.
-6. Logging, tests, UI polish, and documentation.
+```bash
+ollama pull qwen3:1.7b
+```
 
-Roadmap items are planned and should not be treated as existing features.
+Verify installation:
 
-## Author
+```bash
+ollama list
+```
 
-**Mehul Lohar** · [GitHub](https://github.com/mehullohar07)
+---
+
+## 🔐 Environment Configuration
+
+Create a local `.env` file in the project root.
+
+For local AI:
+
+```env
+RUDHRA_LLM_PROVIDER=ollama
+
+OLLAMA_BASE_URL=http://localhost:11434
+OLLAMA_MODEL=qwen3:1.7b
+
+GROQ_FALLBACK_ENABLED=false
+```
+
+For Groq, configure your API key:
+
+```env
+GROQ_API_KEY=your_groq_api_key
+```
+
+**Security:** Never upload `.env`, API keys, passwords, or other credentials to GitHub.
+
+---
+
+## 🚀 Running the FastAPI Backend
+
+Start the backend from the project root:
+
+```bash
+python -m uvicorn api:app --host 127.0.0.1 --port 8000 --reload
+```
+
+### API Endpoints
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | `/api/health` | Check API status |
+| POST | `/api/chat` | Send a message to RUDHRA AI |
+
+### API Documentation
+
+Once the server is running:
+
+http://127.0.0.1:8000/docs
+
+### Health Check
+
+http://127.0.0.1:8000/api/health
+
+### Example Chat Request
+
+```json
+{
+  "message": "Who are you?"
+}
+```
+
+Example response:
+
+```json
+{
+  "reply": "I am RUDHRA AI, an AI assistant..."
+}
+```
+
+---
+
+## 👥 Team and Responsibilities
+
+| Team Member | Role | Responsibilities |
+|---|---|---|
+| Mehul Lohar | Project Lead & AI/Python Backend Developer | AI integration, backend development, LLM architecture |
+| Bheru | PC Automation Developer | Desktop automation engine |
+| Kamlesh | Frontend Developer | Website frontend development |
+
+Additional contributors may participate in development under team coordination.
+
+---
+
+## 📌 Development Roadmap
+
+### Completed
+- Python backend foundation
+- Groq API integration
+- Shared AI response function
+- CLI and Tkinter GUI foundation
+- Voice interaction foundation
+- FastAPI backend
+- Ollama installation and verification
+- Qwen3 1.7B local model testing
+- Local LLM provider implementation
+- Successful FastAPI-to-Ollama integration test
+
+### In Progress
+- CLI compatibility testing
+- Tkinter GUI compatibility testing
+- LLM provider switching tests
+- Error handling and fallback testing
+- Local model performance optimization
+- Frontend and backend integration
+
+### Planned
+- Improved natural language understanding
+- Provider-independent LLM architecture
+- Multi-agent system
+- Intelligent task planning
+- Controlled desktop automation integration
+- Task execution verification
+- Improved voice interaction
+- Expanded web assistant capabilities
+
+---
+
+## ⚠️ Development Notice
+
+RUDHRA AI is an evolving project.
+
+Some features are experimental or under development. Local model performance depends on the available system hardware.
+
+AI-generated responses may contain errors. Sensitive actions and desktop operations should require appropriate validation and user confirmation.
+
+---
+
+## 🌱 Project Philosophy
+
+RUDHRA AI is being developed as a learning-driven engineering project focused on building practical AI systems.
+
+The goal is to experiment, learn, build, test, and continuously improve.
+
+**This is only the beginning of RUDHRA AI's journey.**
+
+---
+
+## 🔗 Project Links
+
+- GitHub Repository: https://github.com/mehullohar07/RUDHRA-AI
+
+---
+
+**Developed with curiosity, creativity, and a passion for technology.**
