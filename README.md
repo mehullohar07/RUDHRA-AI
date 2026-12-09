@@ -1,29 +1,40 @@
 
 # RUDHRA AI 🤖
 
-**An AI-powered Desktop and Web Assistant**
+### An AI-Powered Desktop and Web Assistant
 
-RUDHRA AI is an AI assistant project designed to explore artificial intelligence, natural language understanding, voice interaction, and desktop automation.
+RUDHRA AI is a student-led AI project focused on building an intelligent assistant that combines Large Language Models (LLMs), natural language interaction, voice capabilities, and desktop automation.
 
-The project aims to develop a modular assistant that can understand user requests, generate intelligent responses, plan tasks, and interact with supported tools through controlled execution.
+The project aims to evolve beyond a traditional chatbot into a modular AI assistant capable of understanding user requests, planning tasks, executing approved operations, and verifying results.
 
-RUDHRA AI is currently under active development.
+**RUDHRA AI is actively evolving through continuous development, experimentation, and collaboration.**
+
+---
+
+## 🌐 Live Project
+
+**Live Website:** https://rudhra-ai-1.onrender.com/
+
+**GitHub Repository:** https://github.com/mehullohar07/RUDHRA-AI
+
+**Deployment Platform:** Render
 
 ---
 
 ## 🎯 Project Vision
 
-The vision of RUDHRA AI is to build a smart, modular, and extensible AI assistant that combines:
+The vision of RUDHRA AI is to develop a smart, modular, and extensible AI assistant that combines:
 
 - Artificial Intelligence and LLM integration
-- Natural Language Processing
+- Natural Language Understanding
 - Voice interaction
 - Desktop and web interfaces
 - Controlled PC automation
 - Multi-agent architecture
 - Intelligent task planning
+- Task execution and verification
 
-The long-term goal is to create an assistant that does more than answer questions: it should understand tasks, plan actions, execute approved operations, and verify results.
+The long-term goal is to build an assistant that can understand what users want, plan how to accomplish it, execute approved actions, and verify the outcome.
 
 ---
 
@@ -36,18 +47,20 @@ The long-term goal is to create an assistant that does more than answer question
 - FastAPI backend
 - CLI interface
 - Tkinter desktop GUI
-- Voice recognition
-- Text-to-speech support
-- Shared AI response function
+- Voice recognition foundation
+- Text-to-speech foundation
+- Shared AI response interface
 - Environment-based configuration
+- Web frontend
+- Live website deployment on Render
 
 ---
 
 ## 🧠 AI and LLM Architecture
 
-RUDHRA AI uses a provider-independent approach to support different language models.
+RUDHRA AI follows a provider-independent approach to support different language models.
 
-### Supported Providers
+### Supported LLM Providers
 
 | Provider | Model | Status |
 |---|---|---|
@@ -56,7 +69,7 @@ RUDHRA AI uses a provider-independent approach to support different language mod
 
 ### Local AI
 
-The local AI provider uses Ollama to communicate with locally installed language models through its HTTP API.
+The local AI provider communicates with Ollama through its local HTTP API.
 
 Current local model:
 
@@ -72,13 +85,13 @@ Current configured model:
 
 ### Provider Configuration
 
-The active provider is configured using environment variables.
+The active provider is configured through environment variables.
 
-The existing `get_ai_response(prompt)` interface is retained so that existing application components can continue using the same AI response function.
+The existing `get_ai_response(prompt)` function interface is retained for compatibility with existing application components.
 
 ---
 
-## 🛠️ Tech Stack
+## 🛠️ Technology Stack
 
 ### Programming Languages
 - Python
@@ -91,17 +104,22 @@ The existing `get_ai_response(prompt)` interface is retained so that existing ap
 - Ollama
 - Qwen3
 - FastAPI
-- Python
 
 ### Desktop Application
 - Tkinter
 - Speech Recognition
 - Text-to-Speech
 
-### Development Tools
+### Web Development
+- HTML
+- CSS
+- JavaScript
+
+### Development and Deployment
 - Git
 - GitHub
 - Visual Studio Code
+- Render
 
 ---
 
@@ -130,7 +148,7 @@ RUDHRA-AI/
 └── README.md
 ```
 
-*Note: This is the currently documented high-level structure. Additional files and modules may exist as development progresses.*
+*Note: This is a simplified representation of the project structure. Additional files and modules may exist.*
 
 ---
 
@@ -154,31 +172,37 @@ cd RUDHRA-AI
 python -m venv venv
 ```
 
-Activate it on Windows:
+### 4. Activate the Environment
+
+Windows:
 
 ```powershell
 venv\Scripts\activate
 ```
 
-### 4. Install Dependencies
+### 5. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 5. Install Ollama
+---
 
-Download and install Ollama:
+## 🦙 Local LLM Setup
+
+### 1. Install Ollama
+
+Download Ollama from:
 
 https://ollama.com/
 
-### 6. Download the Local Model
+### 2. Download Qwen3
 
 ```bash
 ollama pull qwen3:1.7b
 ```
 
-Verify installation:
+### 3. Verify the Model
 
 ```bash
 ollama list
@@ -207,13 +231,17 @@ For Groq, configure your API key:
 GROQ_API_KEY=your_groq_api_key
 ```
 
-**Security:** Never upload `.env`, API keys, passwords, or other credentials to GitHub.
+**Security Notice:**
+
+- Never upload `.env` files to GitHub.
+- Never expose API keys or credentials.
+- Keep sensitive configuration local.
 
 ---
 
 ## 🚀 Running the FastAPI Backend
 
-Start the backend from the project root:
+Run the following command from the project root:
 
 ```bash
 python -m uvicorn api:app --host 127.0.0.1 --port 8000 --reload
@@ -227,8 +255,6 @@ python -m uvicorn api:app --host 127.0.0.1 --port 8000 --reload
 | POST | `/api/chat` | Send a message to RUDHRA AI |
 
 ### API Documentation
-
-Once the server is running:
 
 http://127.0.0.1:8000/docs
 
@@ -244,56 +270,53 @@ http://127.0.0.1:8000/api/health
 }
 ```
 
-Example response:
-
-```json
-{
-  "reply": "I am RUDHRA AI, an AI assistant..."
-}
-```
-
 ---
 
 ## 👥 Team and Responsibilities
 
 | Team Member | Role | Responsibilities |
 |---|---|---|
-| Mehul Lohar | Project Lead & AI/Python Backend Developer | AI integration, backend development, LLM architecture |
+| Mehul Lohar | Project Lead & AI/Python Backend Developer | LLM integration, Python backend, AI architecture |
 | Bheru | PC Automation Developer | Desktop automation engine |
 | Kamlesh | Frontend Developer | Website frontend development |
 
-Additional contributors may participate in development under team coordination.
+The team follows a collaborative development approach with separate responsibilities for backend, frontend, and automation.
 
 ---
 
 ## 📌 Development Roadmap
 
 ### Completed
+
 - Python backend foundation
 - Groq API integration
 - Shared AI response function
 - CLI and Tkinter GUI foundation
-- Voice interaction foundation
 - FastAPI backend
 - Ollama installation and verification
 - Qwen3 1.7B local model testing
 - Local LLM provider implementation
 - Successful FastAPI-to-Ollama integration test
+- Web frontend deployment
+- Live website availability
 
 ### In Progress
-- CLI compatibility testing
+
+- CLI compatibility testing with local LLM
 - Tkinter GUI compatibility testing
-- LLM provider switching tests
-- Error handling and fallback testing
+- Provider switching tests
+- Fallback and error-handling tests
 - Local model performance optimization
-- Frontend and backend integration
+- Frontend and backend integration improvements
+- Desktop automation integration
 
 ### Planned
+
 - Improved natural language understanding
 - Provider-independent LLM architecture
 - Multi-agent system
 - Intelligent task planning
-- Controlled desktop automation integration
+- Controlled desktop automation
 - Task execution verification
 - Improved voice interaction
 - Expanded web assistant capabilities
@@ -304,7 +327,7 @@ Additional contributors may participate in development under team coordination.
 
 RUDHRA AI is an evolving project.
 
-Some features are experimental or under development. Local model performance depends on the available system hardware.
+Some features are experimental or under development. Local model performance depends on available system hardware.
 
 AI-generated responses may contain errors. Sensitive actions and desktop operations should require appropriate validation and user confirmation.
 
@@ -312,17 +335,20 @@ AI-generated responses may contain errors. Sensitive actions and desktop operati
 
 ## 🌱 Project Philosophy
 
-RUDHRA AI is being developed as a learning-driven engineering project focused on building practical AI systems.
+RUDHRA AI is a learning-driven engineering project built around experimentation, collaboration, and continuous improvement.
 
-The goal is to experiment, learn, build, test, and continuously improve.
+Our goal is to explore practical AI engineering and gradually turn ideas into meaningful technology.
 
 **This is only the beginning of RUDHRA AI's journey.**
 
 ---
 
-## 🔗 Project Links
+## 🔗 Important Links
 
-- GitHub Repository: https://github.com/mehullohar07/RUDHRA-AI
+- **Live Website:** https://rudhra-ai-1.onrender.com/
+- **GitHub Repository:** https://github.com/mehullohar07/RUDHRA-AI
+- **Ollama:** https://ollama.com/
+- **FastAPI Documentation:** http://127.0.0.1:8000/docs
 
 ---
 
