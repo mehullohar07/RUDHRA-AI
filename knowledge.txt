@@ -1,0 +1,16 @@
+
+Python is a high-level programming language.
+
+Python is used for artificial intelligence,
+machine learning, web development and automation.
+
+Artificial Intelligence enables machines to
+perform tasks that normally require human intelligence.
+
+Machine Learning is a subset of Artificial Intelligence.
+
+Python supports multiple libraries such as NumPy,
+Pandas, TensorFlow and Scikit-learn.
+
+RUDHRA AI is a multi-agent AI assistant.
+It uses different agents to perform different tasks.

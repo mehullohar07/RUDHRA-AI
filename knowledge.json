@@ -1,0 +1,11 @@
+{
+    "total_records": 6,
+    "knowledge": [
+        "Python is a high-level programming language.",
+        "Python is used for artificial intelligence,\nmachine learning, web development and automation.",
+        "Artificial Intelligence enables machines to\nperform tasks that normally require human intelligence.",
+        "Machine Learning is a subset of Artificial Intelligence.",
+        "Python supports multiple libraries such as NumPy,\nPandas, TensorFlow and Scikit-learn.",
+        "RUDHRA AI is a multi-agent AI assistant.\nIt uses different agents to perform different tasks."
+    ]
+}

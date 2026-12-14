@@ -1,355 +1,211 @@
 
-# RUDHRA AI 🤖
+# RUDHRA AI - Hybrid Knowledge Agent
 
-### An AI-Powered Desktop and Web Assistant
+## 1. Project Overview
 
-RUDHRA AI is a student-led AI project focused on building an intelligent assistant that combines Large Language Models (LLMs), natural language interaction, voice capabilities, and desktop automation.
+The RUDHRA AI Hybrid Knowledge Agent is a
+Python-based AI module developed as part of
+RUDHRA AI, a multi-agent desktop and web
+automation assistant.
 
-The project aims to evolve beyond a traditional chatbot into a modular AI assistant capable of understanding user requests, planning tasks, executing approved operations, and verifying results.
+It combines local knowledge retrieval with
+Google Gemini AI to answer user questions.
 
-**RUDHRA AI is actively evolving through continuous development, experimentation, and collaboration.**
+The agent can retrieve information from local
+documents and generate general-purpose answers
+using Gemini.
 
----
+## 2. Project Objectives
 
-## 🌐 Live Project
+- Read and process text documents.
+- Extract useful information.
+- Store knowledge in JSON format.
+- Retrieve relevant local information.
+- Connect with Google Gemini API.
+- Answer general user questions.
+- Combine local context with AI-generated answers.
+- Prepare for future RUDHRA Core integration.
 
-**Live Website:** https://rudhra-ai-1.onrender.com/
+## 3. Features
 
-**GitHub Repository:** https://github.com/mehullohar07/RUDHRA-AI
+### Document Reading
+Reads text documents using Python file handling.
 
-**Deployment Platform:** Render
+### Text Processing
+Extracts paragraphs and processes keywords.
 
----
+### Knowledge Storage
+Stores extracted information in JSON format.
 
-## 🎯 Project Vision
+### Local Knowledge Retrieval
+Searches stored information using keyword matching.
 
-The vision of RUDHRA AI is to develop a smart, modular, and extensible AI assistant that combines:
+### Gemini AI Integration
+Uses Google's Gemini API to generate answers.
 
-- Artificial Intelligence and LLM integration
-- Natural Language Understanding
-- Voice interaction
-- Desktop and web interfaces
-- Controlled PC automation
-- Multi-agent architecture
-- Intelligent task planning
-- Task execution and verification
+### Hybrid Answer Generation
+Combines relevant local information with
+Gemini's general knowledge.
 
-The long-term goal is to build an assistant that can understand what users want, plan how to accomplish it, execute approved actions, and verify the outcome.
+### Error Handling
+Handles missing documents, invalid JSON
+and API errors.
 
----
+### Secure API Configuration
+Stores API credentials in an environment file.
 
-## ✨ Current Features
+## 4. Technologies Used
 
-- Python-based backend
-- Groq API integration
-- Local LLM integration using Ollama
-- Qwen3 1.7B local model support
-- FastAPI backend
-- CLI interface
-- Tkinter desktop GUI
-- Voice recognition foundation
-- Text-to-speech foundation
-- Shared AI response interface
-- Environment-based configuration
-- Web frontend
-- Live website deployment on Render
-
----
-
-## 🧠 AI and LLM Architecture
-
-RUDHRA AI follows a provider-independent approach to support different language models.
-
-### Supported LLM Providers
-
-| Provider | Model | Status |
-|---|---|---|
-| Ollama | Qwen3 1.7B | Integrated and API-tested |
-| Groq | GPT-OSS-20B | Existing integration preserved |
-
-### Local AI
-
-The local AI provider communicates with Ollama through its local HTTP API.
-
-Current local model:
-
-`qwen3:1.7b`
-
-### Cloud AI
-
-Groq provides cloud-based LLM access through its API.
-
-Current configured model:
-
-`openai/gpt-oss-20b`
-
-### Provider Configuration
-
-The active provider is configured through environment variables.
-
-The existing `get_ai_response(prompt)` function interface is retained for compatibility with existing application components.
-
----
-
-## 🛠️ Technology Stack
-
-### Programming Languages
 - Python
-- HTML
-- CSS
-- JavaScript
+- Google Gemini API
+- Google Gen AI SDK
+- JSON
+- Regular Expressions
+- python-dotenv
 
-### AI and Backend
-- Groq API
-- Ollama
-- Qwen3
-- FastAPI
+## 5. Project Structure
 
-### Desktop Application
-- Tkinter
-- Speech Recognition
-- Text-to-Speech
+RUDHRA_Knowledge_Agent/
 
-### Web Development
-- HTML
-- CSS
-- JavaScript
+    |
+    |-- knowledge.py
+    |
+    |-- gemini_service.py
+    |
+    |-- knowledge.txt
+    |
+    |-- knowledge.json
+    |
+    |-- requirements.txt
+    |
+    |-- .env
+    |
+    |-- .env.example
+    |
+    |-- .gitignore
+    |
+    |-- README.md
 
-### Development and Deployment
-- Git
-- GitHub
-- Visual Studio Code
-- Render
+## 6. Installation
 
----
+### Step 1: Install Python
 
-## 📁 Project Structure
+Install Python 3.10 or later.
 
-```text
-RUDHRA-AI/
-│
-├── core/
-│   └── assistant.py
-│
-├── modules/
-│   └── llm.py
-│
-├── gui/
-│
-├── tests/
-│
-├── Rudhra-Ai-Web/
-│
-├── api.py
-├── main.py
-├── requirements.txt
-├── .env
-├── .gitignore
-└── README.md
-```
+https://www.python.org/downloads/
 
-*Note: This is a simplified representation of the project structure. Additional files and modules may exist.*
+### Step 2: Clone Repository
 
----
+    git clone https://github.com/devdanandini781/FirstProject.git
 
-## ⚙️ Installation and Setup
+### Step 3: Open Project Folder
 
-### 1. Clone the Repository
+    cd FirstProject
 
-```bash
-git clone https://github.com/mehullohar07/RUDHRA-AI.git
-```
+### Step 4: Create Virtual Environment
 
-### 2. Open the Project Folder
+    python -m venv venv
 
-```bash
-cd RUDHRA-AI
-```
-
-### 3. Create a Virtual Environment
-
-```bash
-python -m venv venv
-```
-
-### 4. Activate the Environment
+### Step 5: Activate Virtual Environment
 
 Windows:
 
-```powershell
-venv\Scripts\activate
-```
+    venv\Scripts\activate
 
-### 5. Install Dependencies
+### Step 6: Install Dependencies
 
-```bash
-pip install -r requirements.txt
-```
+    pip install -r requirements.txt
 
----
+### Step 7: Configure Gemini API
 
-## 🦙 Local LLM Setup
+Create a .env file.
 
-### 1. Install Ollama
+Add:
 
-Download Ollama from:
+    GEMINI_API_KEY=your_api_key
+    GEMINI_MODEL=gemini-2.5-flash
 
-https://ollama.com/
+Replace the placeholder with your actual key.
 
-### 2. Download Qwen3
+Get an API key:
 
-```bash
-ollama pull qwen3:1.7b
-```
+https://aistudio.google.com/
 
-### 3. Verify the Model
+### Step 8: Run the Agent
 
-```bash
-ollama list
-```
+    python knowledge.py
 
----
+## 7. How It Works
 
-## 🔐 Environment Configuration
+1. User enters a question.
+2. The Knowledge Agent processes the question.
+3. Local knowledge storage is searched.
+4. Relevant paragraphs are selected.
+5. The relevant context is sent to Gemini.
+6. Gemini generates an answer.
+7. The Knowledge Agent displays the answer.
 
-Create a local `.env` file in the project root.
+If no local information matches, Gemini
+answers using its general knowledge.
 
-For local AI:
+## 8. Example Questions
 
-```env
-RUDHRA_LLM_PROVIDER=ollama
+- What is Python?
+- Explain Artificial Intelligence.
+- What is the capital of India?
+- Who invented computers?
+- Explain photosynthesis.
+- Write a Java addition program.
+- How does the internet work?
 
-OLLAMA_BASE_URL=http://localhost:11434
-OLLAMA_MODEL=qwen3:1.7b
+## 9. Current Limitations
 
-GROQ_FALLBACK_ENABLED=false
-```
+- Local document support is currently TXT only.
+- Local retrieval uses keyword matching.
+- Gemini requires internet connectivity.
+- Gemini API usage is subject to account limits.
+- The agent is not yet integrated with RUDHRA Core.
+- General answers may contain inaccuracies.
 
-For Groq, configure your API key:
+## 10. Future Enhancements
 
-```env
-GROQ_API_KEY=your_groq_api_key
-```
+- PDF document extraction.
+- DOCX document extraction.
+- Multiple document support.
+- Semantic search.
+- Conversation memory.
+- SQLite database integration.
+- API development.
+- RUDHRA Core integration.
 
-**Security Notice:**
+## 11. Development Status
 
-- Never upload `.env` files to GitHub.
-- Never expose API keys or credentials.
-- Keep sensitive configuration local.
+Project: RUDHRA AI
 
----
+Module: Hybrid Knowledge Agent
 
-## 🚀 Running the FastAPI Backend
+Developer Role: Knowledge Agent Developer
 
-Run the following command from the project root:
+Development Stage: Gemini API Integration
 
-```bash
-python -m uvicorn api:app --host 127.0.0.1 --port 8000 --reload
-```
+Status: Hybrid AI and local knowledge prototype.
 
-### API Endpoints
+## 12. Security
 
-| Method | Endpoint | Purpose |
-|---|---|---|
-| GET | `/api/health` | Check API status |
-| POST | `/api/chat` | Send a message to RUDHRA AI |
+- API keys are stored in .env.
+- .env must not be uploaded to GitHub.
+- .gitignore excludes secret configuration.
 
-### API Documentation
+## 13. Conclusion
 
-http://127.0.0.1:8000/docs
+The RUDHRA AI Hybrid Knowledge Agent combines
+local knowledge storage and retrieval with
+Gemini-powered general question answering.
 
-### Health Check
+It provides a foundation for building an
+intelligent Knowledge Agent that can eventually
+communicate with RUDHRA Core.
 
-http://127.0.0.1:8000/api/health
+## 14. Repository
 
-### Example Chat Request
-
-```json
-{
-  "message": "Who are you?"
-}
-```
-
----
-
-## 👥 Team and Responsibilities
-
-| Team Member | Role | Responsibilities |
-|---|---|---|
-| Mehul Lohar | Project Lead & AI/Python Backend Developer | LLM integration, Python backend, AI architecture |
-| Bheru | PC Automation Developer | Desktop automation engine |
-| Kamlesh | Frontend Developer | Website frontend development |
-
-The team follows a collaborative development approach with separate responsibilities for backend, frontend, and automation.
-
----
-
-## 📌 Development Roadmap
-
-### Completed
-
-- Python backend foundation
-- Groq API integration
-- Shared AI response function
-- CLI and Tkinter GUI foundation
-- FastAPI backend
-- Ollama installation and verification
-- Qwen3 1.7B local model testing
-- Local LLM provider implementation
-- Successful FastAPI-to-Ollama integration test
-- Web frontend deployment
-- Live website availability
-
-### In Progress
-
-- CLI compatibility testing with local LLM
-- Tkinter GUI compatibility testing
-- Provider switching tests
-- Fallback and error-handling tests
-- Local model performance optimization
-- Frontend and backend integration improvements
-- Desktop automation integration
-
-### Planned
-
-- Improved natural language understanding
-- Provider-independent LLM architecture
-- Multi-agent system
-- Intelligent task planning
-- Controlled desktop automation
-- Task execution verification
-- Improved voice interaction
-- Expanded web assistant capabilities
-
----
-
-## ⚠️ Development Notice
-
-RUDHRA AI is an evolving project.
-
-Some features are experimental or under development. Local model performance depends on available system hardware.
-
-AI-generated responses may contain errors. Sensitive actions and desktop operations should require appropriate validation and user confirmation.
-
----
-
-## 🌱 Project Philosophy
-
-RUDHRA AI is a learning-driven engineering project built around experimentation, collaboration, and continuous improvement.
-
-Our goal is to explore practical AI engineering and gradually turn ideas into meaningful technology.
-
-**This is only the beginning of RUDHRA AI's journey.**
-
----
-
-## 🔗 Important Links
-
-- **Live Website:** https://rudhra-ai-1.onrender.com/
-- **GitHub Repository:** https://github.com/mehullohar07/RUDHRA-AI
-- **Ollama:** https://ollama.com/
-- **FastAPI Documentation:** http://127.0.0.1:8000/docs
-
----
-
-**Developed with curiosity, creativity, and a passion for technology.**
+https://github.com/devdanandini781/FirstProject
